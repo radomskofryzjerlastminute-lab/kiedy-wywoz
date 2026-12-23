@@ -27,3 +27,11 @@
 | Gmina Ustka | brak | https://ustka.ug.gov.pl/harmonogram-wywoz-odpadow.html |
 
 Sprawdzać: do uzupełnienia braków co kilka dni, potem raz w miesiącu; w czerwcu druga połowa roku dla gminy Redzikowo; w grudniu harmonogramy na kolejny rok.
+
+## Mapa i wyszukiwarka
+- Mapa gmin (`<svg id="mapa">` w `index.html`) ma granice z serwisu GUGiK (ULDK) z 23.12.2026. Dotknięcie gminy działa jak kafelek.
+- Pole „Wpisz wieś lub ulicę” szuka we wszystkich gminach naraz.
+
+## Historia
+- 23.12.2026 (v1): pierwsza wersja.
+- 23.12.2026 (v2): mapa gmin i wyszukiwarka wszystkich miejscowości i ulic.

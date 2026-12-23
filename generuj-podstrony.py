@@ -11,7 +11,7 @@ zl=lambda v:(f'{v:.2f}'.rstrip('0').rstrip('.')).replace('.',',')+' zł'
 G=d['gminy'];pl=lambda g:f"wywoz-smieci-{g['slug']}.html"
 idx=open('index.html',encoding='utf-8').read()
 kr=lambda g:{'slupsk':'Słupsk – miasto','ustka':'Ustka – miasto','gustka':'Ustka – gmina'}.get(g['id'],g['n'].replace('Gmina ',''))
-li=''.join(f'<li><a href="{pl(g)}" data-gm="{g["id"]}" title="{e(g["n"])}">{e(kr(g))}</a></li>' for g in G)
+li=''.join(f'<li><a href="{pl(g)}" data-gm="{g["id"]}" title="{e(g["n"])}">{e(kr(g))}{" <small>dawna gm. Słupsk</small>" if g["id"]=="redzikowo" else ""}</a></li>' for g in G)
 idx=re.sub(r'<!--GMINY-->.*?<!--/GMINY-->',lambda m:f'<!--GMINY-->{li}<!--/GMINY-->',idx,flags=re.S);open('index.html','w',encoding='utf-8').write(idx)
 for g in G:
     P=sorted([p for p in d['places'] if p['gm']==g['id']],key=lambda p:key(p['n']));wkr=g.get('wkr')

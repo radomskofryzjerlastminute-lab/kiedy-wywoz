@@ -229,7 +229,7 @@
       L.map(function (c, i) {
         var last = i === L.length - 1;
         return "<li>" + (last ? '<span aria-current="page">' + esc(c.t) + "</span>" : '<button type="button" data-to="' + c.to + '"' + (c.v ? ' data-v="' + esc(c.v) + '"' : "") + ">" + esc(c.t) + "</button>") + "</li>";
-      }).join("") + "</ol>" + '<button type="button" class="toMap" data-to="gm">🏘️ Gminy</button>';
+      }).join("") + "</ol>" + '<button type="button" class="toMap" data-to="gm">🗺️ Mapa</button>';
   }
   // ---- widoki (zakładki) i historia: przycisk „wstecz” telefonu cofa o jeden krok ----
   function snap() { return { v: VIEW, gm: GM ? GM.id : null, lvl: lvl, pl: cur ? cur.n : null }; }
@@ -572,7 +572,28 @@
     showAkt();
     if (CFG.zglosMail) { var zf = $("zglFoot"); zf.hidden = false; zf.querySelector("a").onclick = function (e) { e.preventDefault(); zglos(""); }; }
 
-    // gmina: kafelki (linki prowadzą też do stron gmin – dla Google)
+    // wyszukiwarka we wszystkich gminach
+    var ig = $("szukGm"), ug = $("podpGm"), kro = function (g) { return g.id === "gustka" ? "gmina Ustka" : g.id === "redzikowo" ? "gm. Redzikowo" : g.n.replace("Gmina ", "gm. ").replace("Miasto ", ""); };
+    ig.addEventListener("input", function () {
+      var q = norm(ig.value); if (q.length < 2) { ug.hidden = true; return; }
+      var hit = [];
+      DATA.places.forEach(function (p, i) {
+        var n = norm(p.n), k = n.indexOf(q); if (k < 0) return;
+        hit.push([k === 0 ? 0 : /[^a-z0-9]/.test(n.charAt(k - 1)) ? 1 : 2, p.n, i]);
+      });
+      hit.sort(function (a, b) { return a[0] - b[0] || a[1].localeCompare(b[1], "pl"); });
+      ug.innerHTML = hit.slice(0, 12).map(function (x) {
+        var p = DATA.places[x[2]], g = DATA.gminy.filter(function (y) { return y.id === p.gm; })[0];
+        return '<li data-i="' + x[2] + '"><b>' + esc(p.n) + "</b> <span class=\"muted\">– " + esc(kro(g)) + "</span></li>";
+      }).join("") || '<li class="muted">Nie mamy tej nazwy na liście. Miejscowości i ulice Ustki dodamy razem z harmonogramem.</li>';
+      ug.hidden = false;
+    });
+    ug.addEventListener("click", function (ev) {
+      var li = ev.target.closest("li[data-i]"); if (!li) return;
+      var p = DATA.places[+li.getAttribute("data-i")];
+      ug.hidden = true; ig.value = ""; ig.blur(); setGmina(p.gm); choose(p); push(); goTop();
+    });
+    // gmina: kafelki i mapa (linki prowadzą też do stron gmin – dla Google)
     $("krokGm").addEventListener("click", function (ev) {
       var a = ev.target.closest("[data-gm]"); if (!a) return;
       ev.preventDefault(); setGmina(a.getAttribute("data-gm")); push(); goTop();
@@ -651,7 +672,7 @@
   function checkNew(force) {
     if (!DATA || (!force && Date.now() - lastCheck < 3 * 3600 * 1000)) return;
     lastCheck = Date.now();
-    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 1), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 2), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.akt || d.akt === DATA.akt) return;
       DATA = d; showAkt(); oplTable(); $("rok").textContent = DATA.rok;
       var nm = cur && cur.n, nr = $("numer").value;
@@ -664,6 +685,6 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkNew(false); });
   setInterval(function () { if (document.visibilityState === "visible") checkNew(false); }, 3600 * 1000);
 
-  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 1), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
+  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 2), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
     .catch(function () { $("wynik").hidden = false; $("wynik").innerHTML = '<div class="card warn">Nie udało się wczytać harmonogramu. Sprawdź internet i odśwież stronę.</div>'; });
 })();

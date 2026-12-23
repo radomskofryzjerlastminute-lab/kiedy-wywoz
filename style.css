@@ -97,7 +97,14 @@ main>section.card .btn{display:inline-flex;width:auto}
 .acts.wrap{flex-wrap:wrap}.acts.wrap .btn{flex:1 1 40%}
 .foot a{color:var(--g2)}
 
-/* v14: wybór kafelkami + mapa */
+/* wybór kafelkami + mapa */
+.mapa{display:block;width:100%;height:auto;margin:4px 0 14px}
+.mapa path{fill:#e7efe3;stroke:#fff;stroke-width:2;transition:fill .15s;cursor:pointer}
+.mapa a:hover path,.mapa a:focus path{fill:#bbd7b5}
+.mapa a:focus{outline:none}
+.mapa a[data-gm="slupsk"] path{fill:#cfe3c9}
+.mapa .lab text{font:600 19px system-ui,sans-serif;fill:#1c1f1a;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.mapa .lab text.city{font-weight:800;font-size:17px}
 .gtiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .gtiles.letters{grid-template-columns:repeat(5,minmax(0,1fr))}
 .gtiles a,.gtiles button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;line-height:1.25}
@@ -171,3 +178,13 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 /* przycisk „Dodaj do ekranu głównego” (v25) */
 .instKroki{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;margin:10px 0 0;text-align:left}
 .instKroki ol{margin:6px 0 0;padding-left:22px}.instKroki li{margin:4px 0}
+
+.mapa{max-width:350px;margin-left:auto;margin-right:auto}
+.mapa a[data-gm="ustka"] path{fill:#a9d0a4}.mapa a[data-gm="slupsk"] path{fill:#a9d0a4}
+.mapa a[data-gm="gustka"] path{fill:#cfe6ee}.mapa a[data-gm="redzikowo"] path{fill:#e3eedd}.mapa a[data-gm="kobylnica"] path{fill:#f3ebcb}
+.mapa a:hover path,.mapa a:focus path{fill:#86bd80!important}
+.mapa .lab text{font-size:23px}.mapa .lab text.city{font-size:23px}
+.mapa .lab text.sm{font-size:18px;font-weight:500}
+.mapa .lab text.sea{fill:#0e7490;font-style:italic;stroke:none}
+.acGm{margin-bottom:14px}
+.gtiles a{flex-wrap:wrap}.gtiles a small{flex-basis:100%;font-weight:500;font-size:13px;color:var(--mut)}
