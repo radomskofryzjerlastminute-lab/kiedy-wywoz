@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wywóz śmieci Słupsk, Ustka i okolice 2027 – harmonogram odbioru odpadów | Kiedy wywóz?</title>
+<meta name="description" content="Sprawdź, kiedy odbiorą śmieci z Twojej ulicy lub wsi – Słupsk, Redzikowo, Kobylnica, Ustka. Zmieszane, segregowane, bio i gabaryty. Przypomnienie w kalendarzu telefonu.">
+<meta name="theme-color" content="#14532d">
+<link rel="canonical" href="https://smieci.naszlastminute.pl/">
+<meta property="og:title" content="Kiedy wywóz? – śmieci: Słupsk, Ustka i okolice">
+<meta property="og:description" content="Harmonogram wywozu śmieci dla Twojej ulicy lub wsi w Słupsku, Ustce i okolicach. Przypomnienie w kalendarzu telefonu.">
+<meta property="og:url" content="https://smieci.naszlastminute.pl/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smieci.naszlastminute.pl/og-grafika-2.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Kiedy wywóz? – harmonogram wywozu śmieci, Słupsk, Ustka i okolice">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="icon" href="ikona-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="ikona-apple-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="ikona.svg" alt="" width="40" height="40">
+    <div>
+      <h1>Kiedy wywóz?</h1>
+      <p class="sub">Słupsk, Ustka i okolice – terminy dla Twojego domu</p>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+<div class="view" id="vStart" hidden>
+  <section class="card welcome">
+    <img src="ikona-kafel.svg" alt="" class="wlogo" width="96" height="96">
+    <h2>Kiedy wywóz śmieci pod Twoim domem?</h2>
+    <p>Sprawdź terminy odbioru odpadów dla swojej ulicy lub wsi – <b>Słupsk, Ustka i okoliczne gminy</b>. Ustaw przypomnienie w telefonie i nie przegap już żadnego wywozu.</p>
+    <div id="startMoj" class="startMoj" hidden></div>
+    <button type="button" class="btn wide" id="startGo">Sprawdź swoje terminy →</button>
+    <button type="button" class="btn wide gold" id="instBtn" aria-controls="instKroki">📲 Dodaj do ekranu głównego</button>
+    <div id="instKroki" class="instKroki" role="status" hidden></div>
+    <div class="updBar">
+      <span>🗓️ Terminy z dnia: <b class="updDate">…</b></span>
+      <button type="button" class="updBtn" data-update>🔄 Aktualizuj aplikację</button>
+    </div>
+  </section>
+  <section class="card install" id="instCard">
+    <h2 class="h2">📲 Miej terminy zawsze pod ręką</h2>
+    <p>Zainstaluj aplikację na telefonie – otworzysz ją jednym dotknięciem z ekranu głównego, jak każdą inną. Za darmo, bez logowania i bez sklepu z aplikacjami.</p>
+    <ul class="inst" id="instHow">
+      <li><b>Android:</b> menu ⋮ w przeglądarce → <i>Zainstaluj aplikację</i> lub <i>Dodaj do ekranu głównego</i></li>
+      <li><b>iPhone:</b> przycisk Udostępnij <span aria-hidden="true">⎋</span> → <i>Do ekranu początkowego</i></li>
+    </ul>
+  </section>
+  <section class="card">
+    <h2 class="h2">Jak to działa?</h2>
+    <ol class="kroki">
+      <li><span class="ki" aria-hidden="true">🏘️</span><div><b>Wybierz gminę</b><small>z listy</small></div></li>
+      <li><span class="ki" aria-hidden="true">🏡</span><div><b>Wybierz miejscowość i ulicę</b><small>zapamiętamy ją na następny raz</small></div></li>
+      <li><span class="ki" aria-hidden="true">🔔</span><div><b>Dodaj przypomnienie</b><small>telefon przypomni dzień wcześniej</small></div></li>
+    </ol>
+  </section>
+  <section class="card">
+    <h2 class="h2">Jakie odpady?</h2>
+    <ul class="frakcje">
+      <li><span aria-hidden="true">🗑️</span>Zmieszane</li>
+      <li><span aria-hidden="true">🧴</span>Metale i tworzywa</li>
+      <li><span aria-hidden="true">📰</span>Papier</li>
+      <li><span aria-hidden="true">🫙</span>Szkło</li>
+      <li><span aria-hidden="true">🍂</span>Bio</li>
+      <li><span aria-hidden="true">👕</span>Tekstylia</li>
+      <li><span aria-hidden="true">🛋️</span>Gabaryty</li>
+    </ul>
+  </section>
+</div>
+
+<div class="view" id="vTerminy" hidden>
+  <section class="card" id="krokGm">
+    <h2 class="h2">Wybierz swoją gminę</h2>
+    <ul class="gtiles" id="gtiles"><!--GMINY--><li><a href="wywoz-smieci-slupsk.html" data-gm="slupsk" title="Miasto Słupsk">Słupsk – miasto</a></li><li><a href="wywoz-smieci-gmina-redzikowo.html" data-gm="redzikowo" title="Gmina Redzikowo">Redzikowo</a></li><li><a href="wywoz-smieci-kobylnica.html" data-gm="kobylnica" title="Gmina Kobylnica">Kobylnica</a></li><li><a href="wywoz-smieci-ustka.html" data-gm="ustka" title="Miasto Ustka">Ustka – miasto</a></li><li><a href="wywoz-smieci-gmina-ustka.html" data-gm="gustka" title="Gmina Ustka">Ustka – gmina</a></li><!--/GMINY--></ul>
+  </section>
+
+  <section class="card" id="pick" hidden>
+    <nav class="bc" id="bc" aria-label="Twój adres"></nav>
+    <div id="domBox">
+      <div id="wybor">
+        <p class="lbl" id="lblUl">Wybierz miejscowość</p>
+        <ul class="gtiles" id="ptiles"></ul>
+        <details class="szukaj" id="szukaj">
+          <summary>🔍 Wolisz wpisać nazwę?</summary>
+          <div class="ac">
+            <input id="ulica" type="text" autocomplete="off" placeholder="Zacznij pisać…" enterkeyhint="search" aria-label="Ulica lub miejscowość">
+            <ul id="podp" class="podp" hidden></ul>
+          </div>
+        </details>
+      </div>
+      <p id="gmUwaga" class="muted small" hidden></p>
+      <div id="nrBox" hidden>
+        <label for="numer" class="lbl">Numer domu <span class="muted">(na tej ulicy są różne terminy)</span></label>
+        <input id="numer" type="text" inputmode="text" placeholder="np. 12A" autocomplete="off">
+      </div>
+    </div>
+    <details class="blokInfo" id="blokInfo" hidden></details>
+  </section>
+
+  <section id="wynik" hidden></section>
+
+
+
+
+</div>
+
+<div class="view" id="vPolec" hidden>
+  <section class="card polec">
+    <h2 class="h2">Poleć sąsiadom 👋</h2>
+    <p>Znasz kogoś, kto zapomina o wywozie? Wyślij mu link – rodzinie, sąsiadom albo na grupę osiedla czy wsi. Strona jest darmowa i działa w Słupsku, Ustce i okolicach.</p>
+    <div class="acts wrap">
+      <button type="button" class="btn" id="polecBtn">📤 Wyślij znajomym</button>
+      <a class="btn ghost" target="_blank" rel="noopener" id="polecWa" href="#">WhatsApp</a>
+      <a class="btn ghost" target="_blank" rel="noopener" id="polecFb" href="#">Facebook</a>
+      <a class="btn ghost" id="polecSms" href="#">SMS</a>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="vPomoc" hidden>
+  <section class="card help">
+    <h2 class="h2">Pomoc</h2>
+    <h3>Skąd są terminy?</h3>
+    <p>Z harmonogramów na 2027 rok ogłoszonych przez gminy i firmy odbierające odpady (KING, Sommer, ZGK Jezierzyce). W razie wątpliwości rozstrzyga harmonogram gminy.</p>
+    <h3>Dlaczego przy mojej ulicy nie ma terminów?</h3>
+    <p>Część harmonogramów na 2027 rok nie jest jeszcze ogłoszona: ulice Słupska i miejscowości, w których śmieci odbiera m.in. PGK, a także miasto i gmina Ustka. Dodamy je, gdy się pojawią.</p>
+        <h3 id="oplaty">💰 Ile kosztuje wywóz śmieci?</h3>
+    <p>Opłatę ustala gmina. W Słupsku, gminie Redzikowo i gminie Kobylnica płaci się miesięcznie od osoby. Gmina Ustka liczy opłatę od zużycia wody.</p>
+    <div id="oplTab"></div>
+    <h3>Mojej miejscowości nie ma</h3>
+    <p>Są tu miasta Słupsk i Ustka oraz gminy Redzikowo (dawna gmina wiejska Słupsk), Kobylnica i Ustka. Sprawdź, czy wybrana jest właściwa gmina, albo użyj „Wolisz wpisać nazwę?”.</p>
+        <h3>Jak dostać przypomnienie?</h3>
+    <p>Wybierz gminę, miejscowość lub ulicę i naciśnij <b>„Dodaj do kalendarza”</b>. Telefon zapisze wszystkie znane terminy z przypomnieniem.
+    W <b>„Ustaw przypomnienie”</b> wybierzesz godzinę (np. dzień wcześniej o 20:00 albo rano w dniu wywozu) i rodzaje odpadów.
+    Po zmianie ustawień usuń z kalendarza stare wpisy i dodaj kalendarz ponownie.</p>
+    <h3>Do której wystawić?</h3>
+    <p>W Słupsku i gminie Kobylnica <b>do 6:00</b>, w gminie Redzikowo <b>do 7:00</b>. Godzinę pokazujemy też przy najbliższym terminie.</p>
+    <h3>PSZOK – gdzie zawieźć resztę</h3>
+    <p><b>Słupsk:</b> ul. Bałtycka 11A i ul. Szczecińska 112, pn.–pt. 7:00–18:00, sob. 7:00–15:00.<br>
+    <b>Gmina Redzikowo:</b> Jezierzyce, ul. Kolejowa 5, pn., wt. i czw. 8:00–16:00, sob. 7:00–14:00, oraz Słupsk, ul. Komunalna 1.<br>
+    <b>Ustka:</b> ul. Wiejska 7, pn., śr. i pt. 8:00–16:00, wt. i czw. 9:00–17:00, sob. 10:00–14:00.</p>
+    <h3>Utrudniony dojazd</h3>
+    <p>Niektóre adresy mają osobny harmonogram. Jeśli gmina podała ich numery, poprosimy o numer domu i ostrzeżemy. O terminy zapytaj w urzędzie lub firmie odbierającej odpady.</p>
+    <h3>Mieszkam w bloku</h3>
+    <p>Aplikacja pokazuje terminy dla domów jednorodzinnych. Bloki mają osobny harmonogram, którego pilnuje zarządca budynku.</p>
+        <h3>Czy terminy same się aktualizują?</h3>
+    <p>Tak. Gdy gmina opublikuje zmiany albo harmonogram na nowy rok, wprowadzamy je na stronę, a aplikacja pobiera je sama przy kolejnym otwarciu – nie trzeba nic instalować ponownie. Możesz też stuknąć <b>„🔄 Aktualizuj aplikację”</b> na ekranie Start – obok widać, z którego dnia są terminy.
+    Jeśli dodałeś terminy do kalendarza, po zmianie harmonogramu dodaj kalendarz jeszcze raz.</p>
+    <h3>Znalazłem błąd</h3>
+    <p>Pod terminami jest przycisk <b>„Coś się nie zgadza? Zgłoś błąd”</b> – opisz, co się nie zgadza, a e-mail uzupełni się sam (gmina, adres, data).</p>
+    <h3>Prywatność</h3>
+    <p>Wybrana ulica zapisuje się tylko w Twoim telefonie (pamięć przeglądarki). Nie zbieramy danych osobowych, nie ma kont ani reklam.</p>
+  </section>
+<div class="foot">
+  <p>Strona prywatna, niezwiązana z urzędami gmin ani firmami odbierającymi odpady.
+  Dane: harmonogramy gmin i przewoźników na rok <span id="rok">2027</span>.<span id="akt"></span></p>
+  <p id="zglFoot" hidden><a href="#">✉️ Zgłoś błąd w terminach albo brak ulicy</a></p>
+  <p id="kontakt"></p>
+  <p>🗓️ Terminy z dnia: <b class="updDate">…</b></p>
+  <p><button type="button" class="btn ghost updFoot" data-update>🔄 Aktualizuj aplikację</button></p>
+  <p class="small">Wersja aplikacji: 1</p>
+</div>
+</div>
+</main>
+
+
+<div class="upd" id="upd" role="status" hidden>
+  <span>🔄 Jest nowa wersja aplikacji</span>
+  <button type="button" class="btn gold" id="updBtn">Aktualizuj</button>
+</div>
+<nav class="tabbar" aria-label="Nawigacja">
+  <button type="button" data-v="start"><span aria-hidden="true">🏠</span>Start</button>
+  <button type="button" data-v="t"><span aria-hidden="true">🗓️</span>Terminy</button>
+  <button type="button" data-v="polec"><span aria-hidden="true">📤</span>Poleć</button>
+  <button type="button" data-v="pomoc"><span aria-hidden="true">❓</span>Pomoc</button>
+</nav>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script>
+// ---- Wersja aplikacji ----
+// Po każdej zmianie podbij APP_VER tutaj ORAZ w pliku wersja.json (ta sama liczba).
+var APP_VER = 1;
+var REG = null;
+// Przycisk „Aktualizuj aplikację” (Start, stopka i pasek „Jest nowa wersja”).
+// Najpierw sprawdza internet – bez niego nic nie kasuje (aplikacja dalej działa offline).
+function malyToast(t) {
+  var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d);
+  setTimeout(function () { d.remove(); }, 3500);
+}
+function aktualizuj() {
+  if (navigator.onLine === false) { malyToast("Brak internetu – połącz się i spróbuj ponownie."); return; }
+  var bs = document.querySelectorAll("#updBtn,[data-update]");
+  bs.forEach(function (b) { b.disabled = true; b.dataset.l = b.textContent; b.textContent = "⏳ Aktualizuję…"; });
+  var poszlo = false;
+  var done = function () {
+    if (poszlo) return; poszlo = true;
+    try { sessionStorage.setItem("smieci_upd", "1"); } catch (e) {}
+    location.replace(location.pathname + "?u=" + Date.now() + location.hash);
+  };
+  fetch("wersja.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; }).then(function () {
+    var p = [];
+    if (window.caches) p.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+    if (REG) p.push(REG.update().catch(function () {}));
+    Promise.all(p).then(done, done);
+    setTimeout(done, 4000);
+  }).catch(function () {
+    bs.forEach(function (b) { b.disabled = false; b.textContent = b.dataset.l; });
+    malyToast("Nie udało się połączyć. Spróbuj za chwilę.");
+  });
+}
+document.addEventListener("click", function (e) { if (e.target.closest("[data-update]")) { e.preventDefault(); aktualizuj(); } });
+try {
+  if (sessionStorage.getItem("smieci_upd")) {
+    sessionStorage.removeItem("smieci_upd");
+    addEventListener("load", function () { setTimeout(function () {
+      var d = document.querySelector(".updDate"), t = d && d.textContent !== "…" ? d.textContent : "";
+      malyToast("✅ Zaktualizowano" + (t ? ". Terminy z dnia " + t + "." : "."));
+    }, 1200); });
+  }
+} catch (e) {}
+function sprawdzWersje() {
+  fetch("wersja.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j && +j.v > APP_VER) document.getElementById("upd").hidden = false;
+  }).catch(function () {});
+}
+document.getElementById("updBtn").onclick = aktualizuj;
+addEventListener("load", function () { setTimeout(sprawdzWersje, 2000); });
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") sprawdzWersje(); });
+setInterval(sprawdzWersje, 20 * 60 * 1000);
+// usuń ?u= z adresu po aktualizacji
+if (/[?&]u=\d+/.test(location.search)) { try { history.replaceState(history.state, "", location.pathname + location.search.replace(/[?&]u=\d+/, "").replace(/^&/, "?") + location.hash); } catch (e) {} }
+
+// Service worker: praca bez internetu; nowa wersja w tle -> jednorazowe przeładowanie
+if ("serviceWorker" in navigator) {
+  var hadCtrl = !!navigator.serviceWorker.controller, reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (!hadCtrl || reloaded) return; reloaded = true; location.reload();
+  });
+  addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+      REG = reg;
+      function upd() { reg.update().catch(function () {}); }
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") upd(); });
+      setInterval(upd, 30 * 60 * 1000);
+    }).catch(function () {});
+  });
+}
+
+// ---- Instalacja aplikacji (przycisk i karta na Starcie) ----
+// Android/Chrome: przycisk otwiera okno instalacji. Gdzie się nie da (iPhone, inne przeglądarki): pokazuje, co kliknąć.
+(function () {
+  var card = document.getElementById("instCard"), btn = document.getElementById("instBtn"), box = document.getElementById("instKroki"), ev = null;
+  function ukryj() { card.hidden = btn.hidden = box.hidden = true; }
+  var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  if (standalone) { ukryj(); return; }
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+  var wAplikacji = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(ua); // przeglądarka wbudowana w Facebooka itp.
+  if (ios) document.getElementById("instHow").firstElementChild.hidden = true;
+  function kroki() {
+    var t, k;
+    if (wAplikacji) {
+      t = "Najpierw otwórz stronę w przeglądarce";
+      k = ["Stuknij menu <b>⋯</b> lub <b>⋮</b> na ekranie", "Wybierz otwarcie w przeglądarce (<b>" + (ios ? "Safari" : "Chrome") + "</b>)", "Tam stuknij ten przycisk jeszcze raz"];
+    } else if (ios) {
+      t = "Na iPhonie i iPadzie:";
+      k = ["Stuknij <b>Udostępnij</b> (kwadrat ze strzałką w górę). Nie widać go? Zajrzyj do menu <b>⋯</b>", "Przewiń i wybierz <b>Do ekranu początkowego</b>", "Stuknij <b>Dodaj</b>"];
+    } else if (android) {
+      t = "Na telefonie z Androidem:";
+      k = ["Otwórz menu przeglądarki (<b>⋮</b> lub <b>≡</b>)", "Wybierz <b>Zainstaluj aplikację</b> lub <b>Dodaj do ekranu głównego</b>", "Potwierdź"];
+    } else {
+      t = "Na komputerze:";
+      k = ["W Chrome lub Edge kliknij ikonę instalacji w pasku adresu albo poszukaj jej w menu", "Na telefonie otwórz tę stronę i stuknij ten sam przycisk"];
+    }
+    box.innerHTML = "<b>" + t + "</b><ol><li>" + k.join("</li><li>") + "</li></ol>";
+    box.hidden = false;
+    box.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); ev = e; box.hidden = true; });
+  btn.onclick = function () {
+    if (!ev) { kroki(); return; }
+    var e = ev; ev = null; // okno instalacji można otworzyć tylko raz na zdarzenie
+    e.prompt();
+  };
+  addEventListener("appinstalled", ukryj);
+})();
+</script>
+</body>
+</html>
