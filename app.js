@@ -20,7 +20,7 @@
   var DNI_K = ["nd", "pn", "wt", "śr", "cz", "pt", "sb"];
 
   var $ = function (id) { return document.getElementById(id); };
-  var DATA = null, GM = null, cur = null, showAll = false, remOpen = false, lvl = null, VIEW = "start", depth = 0;
+  var DATA = null, GM = null, cur = null, showAll = false, KAWA = null, remOpen = false, lvl = null, VIEW = "start", depth = 0;
   // Przypomnienia w kalendarzu (TRIGGER względem północy dnia wywozu)
   var KIEDY = [
     { v: "-PT6H", t: "Dzień wcześniej o 18:00" },
@@ -203,7 +203,7 @@
   }
   function showStage() {
     $("krokGm").hidden = !!GM; $("pick").hidden = !GM;
-    if (!GM) { $("wynik").hidden = true; }
+    if (!GM) { $("wynik").hidden = true; if (KAWA) KAWA.hidden = true; }
   }
   function showPick() {
     $("wybor").hidden = !!cur || !!(GM && GM.wkr);
@@ -281,7 +281,8 @@
   function render() {
     var box = $("wynik");
     if (!cur) {
-      if (GM && GM.wkr) {
+      if (KAWA) KAWA.hidden = true; // kawa dopiero po sprawdzeniu wywozu
+    if (GM && GM.wkr) {
         box.innerHTML = '<div class="card warn">🗓️ <b>' + esc(GM.wkr) + "</b> Dodamy terminy, gdy zostaną opublikowane.</div>" + pytaj(GM.firma) + oplCard(GM);
         box.hidden = false; return;
       }
@@ -387,6 +388,7 @@
     h += "</div>";
 
     box.innerHTML = h; box.hidden = false;
+    if (KAWA) { var lastCard = box.lastElementChild; box.insertBefore(KAWA, lastCard); KAWA.hidden = false; }
     var ib = $("icsBtn"); if (ib) ib.onclick = function () { downloadIcs(fr, t); };
     var rem = $("rem");
     if (rem) {
@@ -567,6 +569,11 @@
   }
 
   function init() {
+    if (CFG.kawaUrl) {
+      KAWA = $("kawa"); KAWA.hidden = true; $("kawaBtn").href = CFG.kawaUrl;
+      if (CFG.kawaQr) { $("kawaQr").src = CFG.kawaQr; $("kawaQr").hidden = false; }
+      if (CFG.kawaNazwa) $("kawaNazwa").textContent = "buycoffee.to/" + CFG.kawaNazwa + " · BLIK lub karta. Nie musisz podawać prawdziwego imienia i nazwiska – wystarczy pseudonim.";
+    }
     if (CFG.kontakt) $("kontakt").innerHTML = 'Kontakt z autorem: <a href="mailto:' + esc(CFG.kontakt) + '">' + esc(CFG.kontakt) + "</a>";
     $("rok").textContent = DATA.rok;
     showAkt();
@@ -672,7 +679,7 @@
   function checkNew(force) {
     if (!DATA || (!force && Date.now() - lastCheck < 3 * 3600 * 1000)) return;
     lastCheck = Date.now();
-    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 2), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 3), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.akt || d.akt === DATA.akt) return;
       DATA = d; showAkt(); oplTable(); $("rok").textContent = DATA.rok;
       var nm = cur && cur.n, nr = $("numer").value;
@@ -685,6 +692,6 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkNew(false); });
   setInterval(function () { if (document.visibilityState === "visible") checkNew(false); }, 3600 * 1000);
 
-  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 2), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
+  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 3), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
     .catch(function () { $("wynik").hidden = false; $("wynik").innerHTML = '<div class="card warn">Nie udało się wczytać harmonogramu. Sprawdź internet i odśwież stronę.</div>'; });
 })();

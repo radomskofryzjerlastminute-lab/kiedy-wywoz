@@ -35,3 +35,4 @@ Sprawdzać: do uzupełnienia braków co kilka dni, potem raz w miesiącu; w czer
 ## Historia
 - 23.12.2026 (v1): pierwsza wersja.
 - 23.12.2026 (v2): mapa gmin i wyszukiwarka wszystkich miejscowości i ulic.
+- 23.12.2026 (v3): karta „Postaw kawę” pod terminami (link i kod QR w `config.js`: `kawaUrl`, `kawaNazwa`, `kawaQr`).

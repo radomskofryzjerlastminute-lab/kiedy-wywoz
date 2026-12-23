@@ -21,7 +21,7 @@
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="icon" href="ikona-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="ikona-apple-180.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -117,6 +117,16 @@
 
   <section id="wynik" hidden></section>
 
+  <section class="card coffee" id="kawa" hidden>
+    <img id="kawaQr" class="kqr" alt="Kod QR do BuyCoffee" width="112" height="112" hidden>
+    <div class="ctext">
+      <h2>Przydaje się? Postaw kawę ☕</h2>
+      <p>Strona jest darmowa i bez reklam. Twoja kawa pozwala <b>na bieżąco aktualizować terminy</b> i tworzyć <b>kolejne darmowe aplikacje</b>, które ułatwią życie mieszkańcom – a Ty dostaniesz do nich dostęp jako jeden z pierwszych.</p>
+      <a id="kawaBtn" class="btn gold" target="_blank" rel="noopener" href="#">Postaw kawę ↗</a>
+      <small id="kawaNazwa"></small>
+    </div>
+  </section>
+
 
 
 
@@ -176,7 +186,7 @@
   <p id="kontakt"></p>
   <p>🗓️ Terminy z dnia: <b class="updDate">…</b></p>
   <p><button type="button" class="btn ghost updFoot" data-update>🔄 Aktualizuj aplikację</button></p>
-  <p class="small">Wersja aplikacji: 2</p>
+  <p class="small">Wersja aplikacji: 3</p>
 </div>
 </div>
 </main>
@@ -193,12 +203,12 @@
   <button type="button" data-v="pomoc"><span aria-hidden="true">❓</span>Pomoc</button>
 </nav>
 
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 <script>
 // ---- Wersja aplikacji ----
 // Po każdej zmianie podbij APP_VER tutaj ORAZ w pliku wersja.json (ta sama liczba).
-var APP_VER = 2;
+var APP_VER = 3;
 var REG = null;
 // Przycisk „Aktualizuj aplikację” (Start, stopka i pasek „Jest nowa wersja”).
 // Najpierw sprawdza internet – bez niego nic nie kasuje (aplikacja dalej działa offline).
