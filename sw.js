@@ -1,7 +1,7 @@
 // Service worker – pozwala zainstalować stronę na telefonie i działać bez internetu.
 // Po każdej zmianie plików podbij numer w CACHE.
-var CACHE = "naszlm-smieci-v3";
-var FILES = ["./", "index.html", "style.css?v=3", "config.js?v=3", "app.js?v=3", "dane.json?v=3", "ikona.svg", "kawa-qr.png", "ikona-192.png", "manifest.webmanifest", "ikona-kafel.svg"];
+var CACHE = "naszlm-smieci-v4";
+var FILES = ["./", "dodaj.js", "index.html", "style.css?v=4", "config.js?v=4", "app.js?v=4", "dane.json?v=4", "ikona.svg", "kawa-qr.png", "ikona-192.png", "manifest.webmanifest", "ikona-kafel.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -16,7 +16,7 @@ self.addEventListener("activate", function (e) {
 // Najpierw sieć (żeby zawsze były świeże dane), a bez internetu – kopia z pamięci.
 self.addEventListener("fetch", function (e) {
   var req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin || /\.mp4$/.test(new URL(req.url).pathname)) return;
   e.respondWith(
     fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" }).then(function (r) {
       if (r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, cp); }); }

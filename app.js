@@ -4,14 +4,14 @@
   var CFG = window.SMIECI_CONFIG || {};
   // Rodzaje odpadów (kolejność = kolejność na ekranie)
   var FR = [
-    { k: "zmieszane", n: "Zmieszane", s: "to, czego nie da się posegregować", ic: "🗑️", c: "#374151" },
-    { k: "plastik", n: "Metale i tworzywa", s: "kolor żółty", ic: "🧴", c: "#a16207" },
-    { k: "papier", n: "Papier", s: "kolor niebieski", ic: "📰", c: "#2563eb" },
-    { k: "szklo", n: "Szkło", s: "kolor zielony", ic: "🫙", c: "#15803d" },
-    { k: "bio", n: "Bio", s: "kolor brązowy", ic: "🍂", c: "#92400e" },
-    { k: "tekstylia", n: "Odzież i tekstylia", s: "w zawiązanym worku", ic: "👕", c: "#0e7490" },
-    { k: "gabaryty", n: "Gabaryty i elektrośmieci", s: "", ic: "🛋️", c: "#b91c1c" },
-    { k: "choinki", n: "Choinki", s: "naturalne drzewka, bez ozdób", ic: "🎄", c: "#7e22ce" }
+    { k: "zmieszane", n: "Zmieszane", s: "to, czego nie da się posegregować", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 15h30l-3 27a3 3 0 0 1-3 2.600H15a3 3 0 0 1-3-2.600z" fill="#5d6875"/><path d="M6 10h36v6H6z" fill="#38424d"/><path d="M18 5h12v5H18z" fill="#38424d"/><path d="M18 21l1 17M24 21v17M30 21l-1 17" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".85"/></svg>', c: "#374151" },
+    { k: "plastik", n: "Metale i tworzywa", s: "kolor żółty", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 15h30l-3 27a3 3 0 0 1-3 2.600H15a3 3 0 0 1-3-2.600z" fill="#f5b800"/><path d="M6 10h36v6H6z" fill="#c98f00"/><path d="M18 5h12v5H18z" fill="#c98f00"/><path d="M22 20h4v3l2 3v12h-8V26l2-3z" fill="#fff"/></svg>', c: "#a16207" },
+    { k: "papier", n: "Papier", s: "kolor niebieski", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 15h30l-3 27a3 3 0 0 1-3 2.600H15a3 3 0 0 1-3-2.600z" fill="#2f7fd6"/><path d="M6 10h36v6H6z" fill="#1d5aa0"/><path d="M18 5h12v5H18z" fill="#1d5aa0"/><path d="M17 21h10l4 4v13H17z" fill="#fff"/><path d="M20 28h8M20 32h8" stroke="#2f7fd6" stroke-width="2"/></svg>', c: "#2563eb" },
+    { k: "szklo", n: "Szkło", s: "kolor zielony", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 15h30l-3 27a3 3 0 0 1-3 2.600H15a3 3 0 0 1-3-2.600z" fill="#2e9e57"/><path d="M6 10h36v6H6z" fill="#1c6e3a"/><path d="M18 5h12v5H18z" fill="#1c6e3a"/><path d="M22 20h4v5c0 2 3 3 3 6v7H19v-7c0-3 3-4 3-6z" fill="#fff"/></svg>', c: "#15803d" },
+    { k: "bio", n: "Bio", s: "kolor brązowy", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 15h30l-3 27a3 3 0 0 1-3 2.600H15a3 3 0 0 1-3-2.600z" fill="#8a5a2b"/><path d="M6 10h36v6H6z" fill="#5f3b19"/><path d="M18 5h12v5H18z" fill="#5f3b19"/><path d="M16 37c-2-10 5-16 16-16 0 11-5 17-14 15 2-5 5-8 9-10-5 1-9 5-11 11z" fill="#a8e06c"/></svg>', c: "#92400e" },
+    { k: "tekstylia", n: "Odzież i tekstylia", s: "w zawiązanym worku", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6 4 13l4 11 6-2v20h20V22l6 2 4-11-13-7c-1 4-4 6-7 6s-6-2-7-6z" fill="#17899b"/><path d="M17 6c1 4 4 6 7 6s6-2 7-6l-3-1c-1 2-2 3-4 3s-3-1-4-3z" fill="#0b5a67"/></svg>', c: "#0e7490" },
+    { k: "gabaryty", n: "Gabaryty i elektrośmieci", s: "", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v8H8z" fill="#c46bb0"/><path d="M3 25a4.500 4.500 0 0 1 9 0v5h24v-5a4.500 4.500 0 0 1 9 0v13H3z" fill="#9b4a8a"/><path d="M12 30h24v5H12z" fill="#e0a3d2"/><path d="M7 38h5v4H7zM36 38h5v4h-5z" fill="#5f3b19"/></svg>', c: "#b91c1c" },
+    { k: "choinki", n: "Choinki", s: "naturalne drzewka, bez ozdób", ic: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 38h6v7h-6z" fill="#8a5a2b"/><path d="m24 3 10 13h-5l8 11h-5l8 12H8l8-12h-5l8-11h-5z" fill="#2e9e57"/></svg>', c: "#7e22ce" }
   ];
   var FRK = {}; FR.forEach(function (f) { FRK[f.k] = f; });
   var MIES = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
@@ -262,13 +262,13 @@
   }
   function startSummary() {
     var box = $("startMoj"), go = $("startGo");
-    if (!DATA || !GM || !cur) { box.hidden = true; go.textContent = "Sprawdź swoje terminy →"; return; }
+    if (!DATA || !GM || !cur) { box.hidden = true; go.hidden = true; $("startWyb").hidden = false; return; }
     var t = today(), fr = scheduleFor(cur, $("numer").value.trim()).fr, byDay = {};
     Object.keys(fr).forEach(function (f) { fr[f].forEach(function (d) { if (d >= t) (byDay[d] = byDay[d] || []).push(f); }); });
     var d0 = Object.keys(byDay).sort()[0];
     box.innerHTML = '<p class="muted small">📍 ' + esc(cur.n) + " · " + esc(GM.n) + "</p>" +
-      (d0 ? '<p class="sm-k">Najbliższy wywóz: <b>' + whenLabel(d0, t) + "</b>, " + longDate(d0) + "</p>" + '<ul class="chips">' + byDay[d0].map(function (f) { return chip(f); }).join("") + "</ul>" : "<p>" + (cur.brak ? "Czekamy na harmonogram na " + DATA.rok + " rok." : "Brak kolejnych terminów w harmonogramie.") + "</p>");
-    box.hidden = false; go.textContent = "Zobacz wszystkie terminy →";
+      (d0 ? '<p class="sm-k"><b>' + whenLabel(d0, t) + "</b>" + longDate(d0) + "</p>" + '<ul class="chips">' + byDay[d0].map(function (f) { return chip(f); }).join("") + "</ul>" : "<p>" + (cur.brak ? "Czekamy na harmonogram na " + DATA.rok + " rok." : "Brak kolejnych terminów w harmonogramie.") + "</p>");
+    box.hidden = false; go.hidden = false; $("startWyb").hidden = true; document.querySelector("#vStart minutek-okno").setAttribute("tekst", "Pilnuję terminów! O co zapytasz?"); go.textContent = "Wszystkie terminy";
   }
   function goTop() { window.scrollTo(0, 0); }
   function firma() { return (cur && cur.fi) || GM.firma; }
@@ -278,6 +278,11 @@
   }
 
   // ---- UI: wynik ----
+  /* gdy nie ma jeszcze nowych terminów: telefon do firmy i strona gminy */
+  function zrGm() {
+    var a = 'style="display:inline-flex;align-items:center;min-height:48px;padding:6px 16px;border-radius:12px;background:#fff;color:#14532d;font-weight:700;text-decoration:none"';
+    return '<p style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0">' + (GM.tel ? '<a ' + a + ' href="tel:+48' + esc(String(GM.tel).split(/[,;\/]/)[0].replace(/\D/g, "")) + '">Zadzwoń: ' + esc(GM.firma) + "</a>" : "") + (GM.zrodlo ? "<a " + a + ' target="_blank" rel="noopener" href="' + esc(GM.zrodlo) + '">Strona gminy</a>' : "") + "</p>";
+  }
   function render() {
     var box = $("wynik");
     if (!cur) {
@@ -314,7 +319,7 @@
     }
 
     if (!days.length) {
-      h += '<div class="card hero"><p class="hero-k">Harmonogram ' + (GM.do ? "do " + longDate(GM.do).replace(/^\S+ /, "") : DATA.rok) + " się skończył</p><p>" + (GM.do ? "Terminy na dalszą część roku" : "Nowy harmonogram na " + (DATA.rok + 1)) + " dodamy, gdy tylko gmina je opublikuje.</p></div>";
+      h += '<div class="card hero"><p class="hero-k">Harmonogram ' + (GM.do ? "do " + longDate(GM.do).replace(/^\S+ /, "") : DATA.rok) + " się skończył</p><p>" + (GM.do ? "Terminy na dalszą część roku" : "Nowy harmonogram na " + (DATA.rok + 1)) + " dodamy, gdy tylko gmina je opublikuje.</p>" + zrGm() + "</div>";
     } else {
       var d0 = days[0], n0 = diff(t, d0);
       h += '<div class="card hero">';
@@ -332,8 +337,8 @@
     Object.keys(fr).forEach(function (f) { fr[f].forEach(function (d) { if (d > last) last = d; }); });
     if (days.length && last && diff(t, last) <= 45) h += '<p class="muted small center">Terminy mamy do dnia: ' + longDate(last) + ". Nowe terminy dodamy, gdy gmina je opublikuje – aplikacja pobierze je sama.</p>";
 
-    // kafelki rodzajów
-    h += '<div class="tiles">';
+    // kafelki rodzajów (na ekranie pod przyciskami)
+    var PRZED = h; h = '<div class="tiles">';
     var nxOf = function (f) { return (fr[f.k] || []).filter(function (d) { return d >= t; })[0] || "9999"; };
     FR.slice().sort(function (a, b) { var x = fr[a.k] ? nxOf(a) : "99999", y = fr[b.k] ? nxOf(b) : "99999"; return x < y ? -1 : x > y ? 1 : 0; }).forEach(function (f) {
       var list = fr[f.k];
@@ -347,29 +352,30 @@
     });
     h += "</div>";
     h += oplCard(GM);
+    var KAFLE = h; h = PRZED;
 
     if (days.length) {
       var P = przyp(), opts = kiedyOpts();
       if (!opts.some(function (o) { return o.v === P.kiedy; })) P.kiedy = "-PT5H";
-      h += '<details class="rem" id="rem"' + (remOpen ? " open" : "") + '><summary>⏰ Ustaw przypomnienie</summary>' +
+      h += '<details class="rem" id="rem"' + (remOpen ? " open" : "") + '><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Kiedy przypomnieć?</summary>' +
         '<label class="lbl" for="remWhen">Kiedy przypomnieć</label><select id="remWhen">' +
         opts.map(function (o) { return '<option value="' + o.v + '"' + (o.v === P.kiedy ? " selected" : "") + ">" + o.t + "</option>"; }).join("") + "</select>" +
         '<span class="lbl">Co dodać do kalendarza</span>' +
         FR.filter(function (f) { return fr[f.k]; }).map(function (f) {
-          return '<label><input type="checkbox" data-remfr="' + f.k + '"' + (P.fr[f.k] === false ? "" : " checked") + "> " + f.ic + " " + f.n + "</label>";
+          return '<label><input type="checkbox" data-remfr="' + f.k + '"' + (P.fr[f.k] === false ? "" : " checked") + "> " + f.ic + f.n + "</label>";
         }).join("") +
-        '<p class="muted small">Zmiana działa przy następnym „Dodaj do kalendarza”. Wcześniej dodane wpisy usuń z kalendarza, żeby się nie dublowały.</p></details>';
+        '<p class="muted small">Zmiana działa przy następnym „Przypomnij”. Wcześniej dodane wpisy usuń z kalendarza, żeby się nie dublowały.</p></details>';
     }
     h += '<div class="acts">' +
-      (days.length ? '<button type="button" class="btn" id="icsBtn">📅 Dodaj do kalendarza</button>' : "") +
-      '<button type="button" class="btn ghost" id="shareBtn">↗ Udostępnij</button></div>';
+      (days.length ? '<button type="button" class="btn" id="icsBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 20.500h4"/></svg>Przypomnij</button>' : "") +
+      '<button type="button" class="btn ghost" id="shareBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 13v5a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5"/></svg>Wyślij</button></div>';
     if (days.length) {
       var P2 = przyp(), nSel = FR.filter(function (f) { return fr[f.k] && P2.fr[f.k] !== false; }).length;
-      h += '<p class="muted small center" id="remHint">' + (!nSel ? "Zaznacz w „Ustaw przypomnienie” co najmniej jeden rodzaj odpadów." :
+      h += '<p class="muted small center" id="remHint">' + (!nSel ? "Zaznacz w „Kiedy przypomnieć?” co najmniej jeden rodzaj odpadów." :
         P2.kiedy ? "Przypomnienie: " + kiedyText(P2.kiedy).replace("Dwa razy: ", "dwa razy – ").toLowerCase() + "." : "Terminy trafią do kalendarza bez przypomnienia.") + "</p>";
     }
 
-    h += '<div class="card"><h2 class="h2">Najbliższe terminy</h2>';
+    h += KAFLE + '<div class="card"><h2 class="h2">Najbliższe terminy</h2>';
     var shown = showAll ? days : days.slice(0, 6), lastM = -1;
     h += '<ul class="days">';
     shown.forEach(function (d) {
@@ -445,6 +451,7 @@
     var b = e.target.closest && e.target.closest("[data-goopl]"); if (!b) return;
     setView("pomoc"); push(); var a = $("oplaty"); if (a) a.scrollIntoView();
   });
+  function gabZgl() { return /zgłosz/.test(GM && GM.gab || ""); }
   function chip(f) {
     var x = FRK[f];
     return '<li style="--c:' + x.c + '"><span aria-hidden="true">' + x.ic + "</span>" + x.n + "</li>";
@@ -575,7 +582,7 @@
       if (CFG.kawaNazwa) $("kawaNazwa").textContent = "buycoffee.to/" + CFG.kawaNazwa + " · BLIK lub karta. Nie musisz podawać prawdziwego imienia i nazwiska – wystarczy pseudonim.";
     }
     if (CFG.kontakt) $("kontakt").innerHTML = 'Kontakt z autorem: <a href="mailto:' + esc(CFG.kontakt) + '">' + esc(CFG.kontakt) + "</a>";
-    $("rok").textContent = DATA.rok;
+    $("rok").textContent = DATA.rokTxt || DATA.rok;
     showAkt();
     if (CFG.zglosMail) { var zf = $("zglFoot"); zf.hidden = false; zf.querySelector("a").onclick = function (e) { e.preventDefault(); zglos(""); }; }
 
@@ -617,6 +624,7 @@
     [].forEach.call(document.querySelectorAll(".tabbar button"), function (b) {
       b.onclick = function () { var v = b.getAttribute("data-v"); if (v === VIEW) { goTop(); return; } setView(v); push(); };
     });
+    $("startWyb").addEventListener("click", function (ev) { var b = ev.target.closest("[data-start]"); if (!b) return; setGmina(b.getAttribute("data-start") || null); setView("t"); push(); });
     $("startGo").onclick = function () { setView("t"); push(); };
     $("polecBtn").onclick = polec;
     $("polecWa").href = "https://wa.me/?text=" + encodeURIComponent(polecTxt());
@@ -679,9 +687,9 @@
   function checkNew(force) {
     if (!DATA || (!force && Date.now() - lastCheck < 3 * 3600 * 1000)) return;
     lastCheck = Date.now();
-    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 3), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch("dane.json?v=" + (window.SMIECI_DANE_V || 4), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !d.akt || d.akt === DATA.akt) return;
-      DATA = d; showAkt(); oplTable(); $("rok").textContent = DATA.rok;
+      DATA = d; showAkt(); oplTable(); $("rok").textContent = DATA.rokTxt || DATA.rok;
       var nm = cur && cur.n, nr = $("numer").value;
       if (!GM) return toast("Pobrano nowe terminy wywozu");
       setGmina(GM.id, true);
@@ -692,6 +700,6 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkNew(false); });
   setInterval(function () { if (document.visibilityState === "visible") checkNew(false); }, 3600 * 1000);
 
-  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 3), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
+  fetch("dane.json?v=" + (window.SMIECI_DANE_V || 4), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) { DATA = d; init(); })
     .catch(function () { $("wynik").hidden = false; $("wynik").innerHTML = '<div class="card warn">Nie udało się wczytać harmonogramu. Sprawdź internet i odśwież stronę.</div>'; });
 })();
